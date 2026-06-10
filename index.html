@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>💰 กระเป๋าตังเสี่ย </title>
+    <meta property="og:locale" content="th_TH" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content=" TIRAWIT | TIRAWIT SUKKHAO" />
+    <meta property="og:description" content="ถิรวิทย์ สุขขาว | TIRAWIT SUKKHAO | บริกาารสร้างเว็ปไซตต์" />
+    <meta property="og:url" content="https://discord.gg/ft4bg4ZySV/" />
+    <meta property="og:site_name" content="TIRAWIT ｜ PEEM" />
+    <meta property="article:publisher" content="https://web.facebook.com/tirawit.tirawit" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1170/1170576.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: #141b2d;
+            --bg-input: #1f2942;
+            --border-color: #283554;
+            --text-white: #ffffff;
+
+            --color-income: #10b981;
+            --color-expense: #f43f5e;
+            --color-invest: #a855f7;
+            --color-balance: #38bdf8;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background: var(--bg-main);
+            color: #f8fafc;
+            background-image: radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.05) 0px, transparent 50%);
+            background-attachment: fixed;
+            padding-bottom: 60px;
+            margin-top:20px;
+            /* หลบปุ่มกดลอยในมือถือ */
+        }
+
+        /* Card Luxury Style */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Summary Cards Enhancements with Glow Effect */
+        .summary-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        .card-inc::before {
+            background: var(--color-income);
+        }
+
+        .card-exp::before {
+            background: var(--color-expense);
+        }
+
+        .card-inv::before {
+            background: var(--color-invest);
+        }
+
+        .card-bal::before {
+            background: var(--color-balance);
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .summary-card:hover.card-inc {
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.15);
+        }
+
+        .summary-card:hover.card-exp {
+            box-shadow: 0 10px 25px rgba(244, 63, 94, 0.15);
+        }
+
+        .summary-card:hover.card-inv {
+            box-shadow: 0 10px 25px rgba(168, 85, 247, 0.15);
+        }
+
+        .summary-card:hover.card-bal {
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.15);
+        }
+
+        /* Form Inputs */
+        .form-label {
+            color: #ffffff;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control,
+        .form-select {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            border-radius: 12px;
+            padding: 0.65rem 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: var(--bg-input);
+            color: #fff;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 4px rgb(248, 248, 248);
+        }
+
+        /* Table Premium Styling */
+        .table {
+            color: #e2e8f0;
+            margin-bottom: 0;
+        }
+
+        .table> :not(caption)>*>* {
+            padding: 1rem 1.2rem;
+            border-bottom-color: var(--border-color);
+        }
+
+        .table thead th {
+            color: #94a3b8;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+        .table tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Buttons Design */
+        .btn {
+            border-radius: 12px;
+            padding: 0.6rem 1.2rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+            border: none;
+            color: #fff;
+        }
+
+        .btn-info:hover {
+            background: linear-gradient(135deg, #0284c7, #0ea5e9);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .btn-edit {
+            background: #0ea5e9;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #ef4444;
+            color: white;
+        }
+
+        .text-income {
+            color: var(--color-income) !important;
+            font-weight: 700;
+        }
+
+        .text-expense {
+            color: var(--color-expense) !important;
+            font-weight: 700;
+        }
+
+        .text-invest {
+            color: var(--color-invest) !important;
+            font-weight: 700;
+        }
+
+        .text-balance {
+            color: var(--color-balance) !important;
+            font-weight: 700;
+        }
+
+        /* Modal Premium View */
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 22px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            color: #fff;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* ปุ่มบันทึกด่วนสำหรับสมาร์ตโฟน (Mobile Floating Action Button) */
+        .fab-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1040;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a855f7, #0ea5e9);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(14, 165, 233, 0.4);
+            display: none;
+            /* เปิดเฉพาะใน Mobile */
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .fab-btn:active {
+            transform: scale(0.9);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* ==========================================
+   🎯 NEW MOBILE RESPONSIVE OPTIMIZATION ZONE (PREMIUM LIGHT)
+   ========================================== */
+@media (max-width: 767.98px) {
+    .container {
+        padding-top: 16px !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    h1 {
+        font-size: 1.8rem !important;
+        margin-bottom: 4px !important;
+    }
+
+    .fs-5 {
+        font-size: 0.85rem !important;
+        margin-bottom: 16px !important;
+    }
+
+    /* 📊 ปรับแต่งการ์ดสี่ช่องด้านบนให้ฟิตกระชับพอดีจอมือถือ */
+    .summary-card {
+        border-radius: 14px !important;
+    }
+    .summary-card .card-body {
+        padding: 12px !important;
+    }
+    .summary-card h6 {
+        font-size: 0.75rem !important;
+        margin-bottom: 2px !important;
+        color: #64748b !important;
+    }
+    .summary-card h2 {
+        font-size: 1.1rem !important;
+        font-weight: 700 !important;
+    }
+
+    /* ปุ่มเปิดฟอร์มลอยด่วนบนสมาร์ตโฟน */
+    .fab-btn {
+        display: flex;
+    }
+    .desktop-sidebar {
+        display: none;
+    }
+
+    /* 📱 แปลงโฉมตารางประวัติรายการให้เป็นการ์ดพรีเมียม (Modern Card Layout) */
+    .table-responsive {
+        border: none !important;
+        overflow-x: hidden !important;
+    }
+
+    .table thead {
+        display: none !important; /* ซ่อนหัวตารางบนมือถือ */
+    }
+
+    .table tbody,
+    .table tr,
+    .table td {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    /* ตัวกล่องการ์ดแต่ละรายการ */
+    .table tr {
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 16px !important;
+        padding: 14px !important;
+        margin-bottom: 12px !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.2s ease;
+    }
+    
+    .table tr:active {
+        transform: scale(0.98);
+        background: #f8fafc !important;
+    }
+
+    .table td {
+        border: none !important;
+        padding: 2px 0 !important;
+        text-align: left !important;
+    }
+
+    /* ส่วนหัวการ์ด: วันที่ และแสตมป์เวลา */
+    .table td:nth-child(1) {
+        color: #94a3b8 !important;
+        font-size: 0.75rem !important;
+        font-weight: 500;
+        margin-bottom: 4px;
+    }
+
+    /* ส่วนเนื้อหาหลัก: แถวประเภทหมวดหมู่ (จัดให้อยู่บรรทัดเดียวกันสวยๆ) */
+    .table td:nth-child(2) {
+        display: inline-block !important;
+        width: auto !important;
+        margin-right: 6px;
+    }
+    .table td:nth-child(3) {
+        display: inline-block !important;
+        width: auto !important;
+        font-size: 0.95rem !important;
+        font-weight: 600 !important;
+        color: #1e293b !important;
+    }
+
+    /* ส่วนแสดงจำนวนเงิน: จัดเด่น ขยายใหญ่ ไว้ทางขวาบนของการ์ด */
+    .table td:nth-child(4) {
+        position: absolute;
+        top: 24px;
+        right: 14px;
+        width: auto !important;
+        font-size: 1.15rem !important;
+        text-align: right !important;
+    }
+
+    /* ส่วนข้อมูลราคาพอร์ตและ P&L (ถ้ามี) */
+    .table td:nth-child(5),
+    .table td:nth-child(6) {
+        display: inline-block !important;
+        width: auto !important;
+        font-size: 0.8rem !important;
+        margin-top: 4px;
+        margin-right: 8px;
+    }
+
+    /* ส่วนหมายเหตุเพิ่มเติม */
+    .table td:nth-child(7) {
+        color: #64748b !important;
+        font-size: 0.85rem !important;
+        margin-top: 6px;
+        padding-top: 6px !important;
+        border-top: 1px dashed #f1f5f9 !important;
+    }
+
+    /* ส่วนปุ่มกด จัดวางชิดขวาล่างให้สอดรับกับนิ้วโป้งกดง่าย */
+    .table td:nth-child(8) {
+        text-align: right !important;
+        margin-top: 10px;
+        padding-top: 8px !important;
+        border-top: 1px solid #f1f5f9 !important;
+    }
+
+    /* ขยายปุ่มควบคุมบนมือถือให้จิ้มง่ายไม่เพี้ยน */
+    .table td:nth-child(8) .btn {
+        padding: 6px 14px !important;
+        font-size: 0.85rem !important;
+        border-radius: 8px !important;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <div class="text-center mb-4">
+            <h1 class="fw-bold display-5 text-transparent bg-clip-text"
+                style="background: linear-gradient(135deg, #38bdf8, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                <i class="fa-solid fa-wallet me-2"></i>กระเป๋าตังเสี่ย
+            </h1>
+            <p class="text-white opacity-75 fs-5 px-3">
+                ระบบบริหารจัดการรายรับ รายจ่าย และพอร์ตการลงทุนระดับพรีเมียม
+            </p>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+                <div class="card summary-card card-inc">
+                    <div class="card-body p-4">
+                        <h6 class="text-white mb-2"><i class="fa-solid fa-arrow-down-long me-1"></i> รายรับรวม</h6>
+                        <h2 id="income" class="text-income mb-0">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="card summary-card card-exp">
+                    <div class="card-body p-4">
+                        <h6 class="text-white mb-2"><i class="fa-solid fa-arrow-up-long me-1"></i> รายจ่ายรวม</h6>
+                        <h2 id="expense" class="text-expense mb-0">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="card summary-card card-inv">
+                    <div class="card-body p-4">
+                        <h6 class="text-white mb-2"><i class="fa-solid fa-chart-line me-1"></i> สรุปการลงทุน</h6>
+                        <h2 id="investment" class="text-invest mb-0">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="card summary-card card-bal">
+                    <div class="card-body p-4">
+                        <h6 class="text-white mb-2"><i class="fa-solid fa-vault me-1"></i> คงเหลือ</h6>
+                        <h2 id="balance" class="text-balance mb-0">0</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-8">
+
+                <div class="card mb-4">
+                    <div class="card-body p-4">
+                        <h5 class="mb-3 fw-bold text-white">
+                            <i class="fa-solid fa-chart-pie me-2"></i>สรุปการเงิน
+                        </h5>
+                        <div style="position: relative; max-height: 280px;" class="d-flex justify-content-center">
+                            <canvas id="chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body p-4">
+                        <h5 class="mb-3 fw-bold text-white">
+                            <i class="fa-solid fa-table me-2"></i>รายการทั้งหมด
+                        </h5>
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>วันเวลา</th>
+                                        <th>ประเภท</th>
+                                        <th>หมวดหมู่</th>
+                                        <th>จำนวนเงิน</th>
+                                        <th>หมายเหตุ</th>
+                                        <th>จัดการ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 desktop-sidebar">
+                <div class="card sticky-lg-top" style="top: 24px; z-index: 10;">
+                    <div class="card-body p-4">
+                        <h5 class="mb-4 fw-bold text-white">
+                            <i class="fa-solid fa-plus me-2"></i>เพิ่มรายการใหม่
+                        </h5>
+
+                        <div id="mainFormContainer">
+                            <div class="mb-3">
+                                <label class="form-label">ประเภท</label>
+                                <select id="type" class="form-select">
+                                    <option value="income">💰 รายรับ</option>
+                                    <option value="expense">💸 รายจ่าย</option>
+                                    <option value="investment">📈 ลงทุน</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">หมวดหมู่</label>
+                                <select id="category" class="form-select">
+                                    <option>🍜 อาหาร</option>
+                                    <option>🚗 เดินทาง</option>
+                                    <option>🛒 ช้อปปิ้ง</option>
+                                    <option>🎮 เกม</option>
+                                    <option>💡 ค่าน้ำไฟ</option>
+                                    <option>💰 เงินเดือน</option>
+                                    <option>📈 การลงทุน</option>
+                                    <option>📦 อื่นๆ</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" style="color: #f8f9fa; font-weight: 600;">จำนวนเงิน</label>
+                                <input type="number" id="amount" class="form-control" placeholder="0.00"
+                                    style="background-color: #ffffff; color: #1e293b; border: 1px solid #cbd5e1; border-radius: 12px; padding: 0.65rem 1rem; transition: all 0.2s ease;"
+                                    onfocus="this.style.borderColor='#38bdf8'; this.style.boxShadow='0 0 0 4px rgba(56, 189, 248, 0.15)';"
+                                    onblur="this.style.borderColor='#cbd5e1'; this.style.boxShadow='none';">
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label" style="color: #ffffff; font-weight: 600;">หมายเหตุ</label>
+                                <input id="note" class="form-control" placeholder="ระบุรายละเอียดเพิ่มเติม"
+                                    style="background-color: #ffffff; color: #1e293b; border: 1px solid #cbd5e1; border-radius: 12px; padding: 0.65rem 1rem; transition: all 0.2s ease;"
+                                    onfocus="this.style.borderColor='#38bdf8'; this.style.boxShadow='0 0 0 4px rgba(56, 189, 248, 0.15)';"
+                                    onblur="this.style.borderColor='#cbd5e1'; this.style.boxShadow='none';">
+                            </div>
+                        </div>
+
+                        <button onclick="addTransaction()" class="btn btn-info w-100">
+                            <i class="fa-solid fa-floppy-disk me-2"></i>บันทึกรายการ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal fade" id="mobileAddModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered px-3">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold"><i class="fa-solid fa-plus me-2 text-info"></i>เพิ่มรายการใหม่</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4" id="mobileFormPlaceholder">
+                </div>
+                <div class="modal-footer p-3">
+                    <button class="btn btn-secondary w-25" data-bs-dismiss="modal">ปิด</button>
+                    <button onclick="addTransactionMobile()" class="btn btn-info flex-grow-1">
+                        <i class="fa-solid fa-floppy-disk me-2"></i>บันทึกรายการ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="editModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">✏️ แก้ไขรายการ</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <input type="hidden" id="editId">
+
+                    <div class="mb-3">
+                        <label class="form-label">ประเภท</label>
+                        <select id="editType" class="form-select">
+                            <option value="income">💰 รายรับ</option>
+                            <option value="expense">💸 รายจ่าย</option>
+                            <option value="investment">📈 ลงทุน</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">หมวดหมู่</label>
+                        <input id="editCategory" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">จำนวนเงิน</label>
+                        <input id="editAmount" type="number" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">หมายเหตุ</label>
+                        <input id="editNote" class="form-control">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">ยกเลิก</button>
+                    <button onclick="saveEdit()" class="btn btn-info">บันทึก</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="fab-btn" onclick="openMobileAddModal()">
+        <i class="fa-solid fa-plus"></i>
+    </button>
+
+    <footer class="text-center py-4 mt-5">
+        <p class="mb-0 text-white opacity-50" style="font-size: 0.85rem;">© 2024 กระเป๋าตังเสี่ย | พัฒนาโดย <a
+                href="https://web.facebook.com/tirawit.tirawit" class="text-info text-decoration-none fw-bold">TIRAWIT :
+                KOKO SHOP</a></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+
+    <script>
+        const formContainer = document.getElementById('mainFormContainer');
+        const mobilePlaceholder = document.getElementById('mobileFormPlaceholder');
+        let currentMode = 'desktop';
+
+        function checkResponsiveLayout() {
+            if (window.innerWidth < 768) {
+                if (currentMode === 'desktop') {
+                    mobilePlaceholder.appendChild(formContainer);
+                    currentMode = 'mobile';
+                }
+            } else {
+                if (currentMode === 'mobile') {
+                    document.querySelector('.desktop-sidebar .card-body').insertBefore(formContainer, document.querySelector('.desktop-sidebar button'));
+                    currentMode = 'desktop';
+
+                    const modalEl = document.getElementById('mobileAddModal');
+                    const modalObj = bootstrap.Modal.getInstance(modalEl);
+                    if (modalObj) modalObj.hide();
+                }
+            }
+        }
+
+        function openMobileAddModal() {
+            const myModal = new bootstrap.Modal(document.getElementById('mobileAddModal'));
+            myModal.show();
+        }
+
+        async function addTransactionMobile() {
+            await addTransaction();
+            const modalEl = document.getElementById('mobileAddModal');
+            const modalObj = bootstrap.Modal.getInstance(modalEl);
+            if (modalObj) modalObj.hide();
+        }
+
+        window.addEventListener('resize', checkResponsiveLayout);
+        window.addEventListener('DOMContentLoaded', checkResponsiveLayout);
+    </script>
+</body>
+
+</html>
